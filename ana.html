@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzzle Reveal</title>
+<style>
+    body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #74ebd5, #9face6);
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        position: relative;
+        width: 400px;
+        height: 400px;
+    }
+
+    .message {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 64px;
+        font-weight: bold;
+        color: #222;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    }
+
+    .puzzle {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 3px;
+    }
+
+    .piece {
+        background: linear-gradient(135deg,#ffcc70,#ff8177);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform .3s, opacity .4s;
+    }
+
+    .piece:hover {
+        transform: scale(1.05);
+    }
+
+    .piece.removed {
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0);
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="message">ana</div>
+    <div class="puzzle" id="puzzle"></div>
+</div>
+
+<script>
+const puzzle = document.getElementById("puzzle");
+let remaining = 16;
+
+for(let i=0;i<16;i++){
+    const piece = document.createElement("div");
+    piece.className = "piece";
+    piece.onclick = () => {
+        if(piece.classList.contains("removed")) return;
+        piece.classList.add("removed");
+        remaining--;
+
+        if(remaining === 0){
+            setTimeout(()=>{
+                alert("🎉 You revealed: ana");
+            },300);
+        }
+    };
+    puzzle.appendChild(piece);
+}
+</script>
+
+</body>
+</html>
